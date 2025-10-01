@@ -1,0 +1,34 @@
+algorithm caractere
+Début
+    // Initialisation des compteurs
+    longueur := 0
+    nb_mots := 0
+    nb_voyelles := 0
+
+    // Lire caractère par caractère
+    Répéter
+        Lire(caractère)
+        longueur := longueur + 1
+
+        // Compter les mots
+        Si caractère = ' ' Alors
+            nb_mots := nb_mots + 1
+        FinSi
+
+        // Compter les voyelles
+        Si caractère = 'a' OU caractère = 'e' OU caractère = 'i' OU caractère = 'o' OU caractère = 'u' OU caractère = 'y' OU
+           caractère = 'A' OU caractère = 'E' OU caractère = 'I' OU caractère = 'O' OU caractère = 'U' OU caractère = 'Y' Alors
+            nb_voyelles := nb_voyelles + 1
+        FinSi
+    Jusqu’à caractère = '.'
+
+    // Ajouter le dernier mot (s’il y en a au moins un)
+    Si longueur > 1 Alors
+        nb_mots := nb_mots + 1
+    FinSi
+
+    // Affichage des résultats
+    Écrire("Longueur de la phrase : ", longueur)
+    Écrire("Nombre de mots : ", nb_mots)
+    Écrire("Nombre de voyelles : ", nb_voyelles)
+Fin
